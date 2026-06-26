@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آڤا العقارية | AVA Real Estate</title>
+<link href="css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo-box">
+      <img src="ava.png" alt="AVA Real Estate Logo">
+      <div class="brand">
+        <h2>آڤا العقارية</h2>
+        <span>AVA REAL ESTATE</span>
+      </div>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <ul id="navMenu">
+      <li><a href="#" onclick="toggleMenu()">الرئيسية</a></li>
+      <li><a href="#services" onclick="toggleMenu()">الخدمات</a></li>
+      <li><a href="#properties" onclick="toggleMenu()">العقارات</a></li>
+      <li><a href="#contact" onclick="toggleMenu()">تواصل معنا</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>ابحث عن بيت أحلامك مع آڤا العقارية</h1>
+    <p>
+      نوفر لك أفضل العقارات السكنية والتجارية بتصميم عصري وخدمة موثوقة تناسب احتياجاتك.
+    </p>
+    <a href="#contact" class="btn">احجز استشارة الآن</a>
+  </div>
+</header>
+
+<section id="services">
+  <div class="title">
+    <h2>خدماتنا</h2>
+    <p>اضغط على أي خدمة لعرض التفاصيل الكاملة</p>
+  </div>
+
+  <div class="cards">
+    <div class="card service-card" onclick="showServiceDetails(0)">
+      <h3>🏠 بيع العقارات</h3>
+      <p>نساعدك في بيع الشقق والفلل والأراضي والمحلات التجارية بأفضل سعر وبطريقة منظمة وسريعة.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(1)">
+      <h3>🔑 شراء العقارات</h3>
+      <p>نرشدك لاختيار العقار المناسب حسب الميزانية والموقع والمساحة التي تحتاجها.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(2)">
+      <h3>🏢 تأجير العقارات</h3>
+      <p>نوفر شققًا ومكاتب ومحلات تجارية للإيجار بعقود واضحة وموثوقة.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(3)">
+      <h3>🛠️ خدمات الصيانة</h3>
+      <p>صيانة الكهرباء والسباكة والدهان والتكييف وجميع أعمال الصيانة المنزلية.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(4)">
+      <h3>🏗️ التشطيبات والديكور</h3>
+      <p>تنفيذ أعمال التشطيب والديكور الداخلي والخارجي بتصاميم عصرية وجودة عالية.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(5)">
+      <h3>📐 تقييم العقارات</h3>
+      <p>تقييم احترافي للعقارات لتحديد السعر المناسب والقيمة السوقية الحقيقية.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(6)">
+      <h3>📋 إدارة الأملاك</h3>
+      <p>إدارة العقارات، متابعة المستأجرين، جمع الإيجارات، وتنظيم أعمال الصيانة.</p>
+    </div>
+
+    <div class="card service-card" onclick="showServiceDetails(7)">
+      <h3>📑 استشارات عقارية</h3>
+      <p>نقدم نصائح قانونية واستثمارية واضحة قبل اتخاذ قرار البيع أو الشراء أو الاستثمار.</p>
+    </div>
+  </div>
+</section>
+
+<section class="details-page" id="serviceDetailsPage">
+  <div class="details-box">
+    <h2 id="serviceTitle"></h2>
+    <p class="description" id="serviceDescription"></p>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>نوع الخدمة</strong>
+        <span id="serviceType"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>مدة التنفيذ</strong>
+        <span id="serviceTime"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>السعر المتوقع</strong>
+        <span id="servicePrice"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>المناطق المتاحة</strong>
+        <span id="serviceLocation"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>المستفيد من الخدمة</strong>
+        <span id="serviceClient"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>طريقة التواصل</strong>
+        <span id="serviceContact"></span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="openChatForService()">دردشة بخصوص هذه الخدمة</button>
+    <a href="#contact" class="btn">طلب هذه الخدمة</a>
+    <button class="btn back-btn" onclick="backToServices()">الرجوع للخدمات</button>
+  </div>
+</section>
+
+<section class="properties" id="properties">
+  <div class="title">
+    <h2>عقارات مميزة</h2>
+    <p>اضغط على أي عقار لعرض التفاصيل الكاملة</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card property" onclick="showDetails(0)">
+      <img src="ava2.jpeg">
+      <h3>فيلا عصرية</h3>
+      <p>مساحة واسعة، تصميم راقٍ، وموقع هادئ.</p>
+      <div class="price">$320,000</div>
+    </div>
+
+    <div class="card property" onclick="showDetails(1)">
+      <img src="ava4.jpeg">
+      <h3>شقة فاخرة</h3>
+      <p>مناسبة للسكن أو الاستثمار بموقع حيوي.</p>
+      <div class="price">$145,000</div>
+    </div>
+
+    <div class="card property" onclick="showDetails(2)">
+      <img src="ava7.jpeg">
+      <h3>منزل عائلي</h3>
+      <p>تصميم مريح ومساحة مثالية للعائلة.</p>
+      <div class="price">$210,000</div>
+    </div>
+
+    <div class="card property" onclick="showDetails(3)">
+      <img src="ava3.jpeg">
+      <h3>فيلا فاخرة</h3>
+      <p>فيلا حديثة بتصميم عصري ومساحات واسعة وحديقة خاصة.</p>
+      <div class="price">$450,000</div>
+    </div>
+
+    <div class="card property" onclick="showDetails(4)">
+      <img src="ava6.jpeg">
+      <h3>شقة مفروشة</h3>
+      <p>شقة مجهزة بالكامل بأثاث فاخر وتشطيبات عالية الجودة.</p>
+      <div class="price">$175,000</div>
+    </div>
+
+    <div class="card property" onclick="showDetails(5)">
+      <img src="ava5.jpeg">
+      <h3>مجمع سكني حديث</h3>
+      <p>مشروع سكني متكامل يوفر بيئة راقية وخدمات متطورة.</p>
+      <div class="price">$280,000</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="details-page" id="detailsPage">
+  <div class="details-box">
+    <img id="detailImage" src="" alt="تفاصيل العقار">
+
+    <h2 id="detailTitle"></h2>
+    <p class="description" id="detailDescription"></p>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>السعر</strong>
+        <span id="detailPrice"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>المساحة</strong>
+        <span id="detailArea"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>عدد الغرف</strong>
+        <span id="detailRooms"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>عدد الحمامات</strong>
+        <span id="detailBaths"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>الموقع</strong>
+        <span id="detailLocation"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>نوع العقار</strong>
+        <span id="detailType"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>حالة العقار</strong>
+        <span id="detailStatus"></span>
+      </div>
+
+      <div class="info-item">
+        <strong>مميزات إضافية</strong>
+        <span id="detailFeatures"></span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="openChatForProperty()">دردشة بخصوص هذا العقار</button>
+    <a href="#contact" class="btn">طلب استشارة لهذا العقار</a>
+    <button class="btn back-btn" onclick="backToProperties()">الرجوع للعقارات</button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>جاهز تبدأ رحلتك العقارية؟</h2>
+  <p>تواصل معنا الآن وسنساعدك في إيجاد العقار المناسب.</p>
+  <a href="https://wa.me/9700000000" class="btn">تواصل عبر واتساب</a>
+</section>
+
+<footer>
+    <p>© 2026 AVA Real Estate - جميع الحقوق محفوظة</p>
+    <p class="dev-text">
+      تصميم وتطوير: محمد ريدة، أحمد أبو عاصي، ومحمد حرزالله، وفاطمة أبو حطب
+    </p>
+  </footer>
+<button class="chat-button" onclick="toggleChat()">💬</button>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <h3>دردشة آڤا العقارية</h3>
+    <p>تحدث مع المدير أو الموظفين داخل الموقع</p>
+  </div>
+
+  <div class="chat-staff">
+    <select id="staffSelect">
+      <option value="المدير">المدير</option>
+      <option value="موظف المبيعات">موظف المبيعات</option>
+      <option value="موظف الاستشارات">موظف الاستشارات</option>
+      <option value="خدمة العملاء">خدمة العملاء</option>
+    </select>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="message staff-message">
+      أهلًا وسهلًا بك في آڤا العقارية، كيف يمكننا مساعدتك؟
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." onkeydown="enterSend(event)">
+    <button onclick="sendMessage()">إرسال</button>
+  </div>
+</div>
+
+<script>
+
+  let currentServiceName = "";
+  let currentPropertyName = "";
+
+  const services = [
+    {
+      title: "🏠 بيع العقارات",
+      description: "نساعدك في بيع عقارك بطريقة احترافية من خلال تصوير العقار، كتابة وصف مناسب، تسويقه للعملاء الجادين، وترتيب الزيارات حتى إتمام البيع.",
+      type: "خدمة بيع وتسويق عقاري",
+      time: "من أسبوع إلى شهر حسب نوع العقار",
+      price: "حسب قيمة العقار والاتفاق",
+      location: "رام الله، نابلس، الخليل، أريحا، بيت لحم، طولكرم",
+      client: "أصحاب الشقق، الفلل، الأراضي، والمحلات التجارية",
+      contact: "واتساب أو الدردشة داخل الموقع"
+    },
+    {
+      title: "🔑 شراء العقارات",
+      description: "نساعدك في اختيار العقار المناسب حسب الميزانية، الموقع، عدد الغرف، المساحة، والخدمات القريبة حتى تجد بيتًا يناسب احتياجاتك.",
+      type: "خدمة شراء ومرافقة عقارية",
+      time: "حسب توفر العقار المناسب",
+      price: "استشارة أولية مجانية",
+      location: "جميع المناطق المتاحة لدينا",
+      client: "الأفراد والعائلات والمستثمرون",
+      contact: "واتساب أو طلب استشارة"
+    },
+    {
+      title: "🏢 تأجير العقارات",
+      description: "نوفر خدمة تأجير الشقق والمكاتب والمحلات التجارية مع ترتيب العقود ومساعدة المالك والمستأجر للوصول إلى اتفاق واضح.",
+      type: "خدمة تأجير سكني وتجاري",
+      time: "من يومين إلى أسبوعين",
+      price: "حسب نوع العقار وقيمة الإيجار",
+      location: "مناطق متعددة حسب الطلب",
+      client: "الملاك والمستأجرون",
+      contact: "الدردشة أو رقم الواتساب"
+    },
+    {
+      title: "🛠️ خدمات الصيانة",
+      description: "نقدم صيانة شاملة للعقارات مثل الكهرباء، السباكة، الدهان، التكييف، الأبواب، النوافذ، والمشاكل المنزلية الطارئة.",
+      type: "صيانة منزلية وتجارية",
+      time: "نفس اليوم أو حسب حجم العمل",
+      price: "يتم تحديده بعد فحص المشكلة",
+      location: "حسب توفر فريق الصيانة",
+      client: "أصحاب المنازل، المستأجرون، وأصحاب المحلات",
+      contact: "طلب صيانة عبر الدردشة"
+    },
+    {
+      title: "🏗️ التشطيبات والديكور",
+      description: "تنفيذ أعمال التشطيب والديكور الداخلي والخارجي، مثل الدهان، الجبس، الأرضيات، الإضاءة، وتنسيق المساحات بطريقة عصرية.",
+      type: "تشطيب وديكور",
+      time: "حسب مساحة العقار ونوع العمل",
+      price: "حسب المواد والتصميم المطلوب",
+      location: "حسب المشروع",
+      client: "أصحاب الشقق الجديدة، الفلل، والمكاتب",
+      contact: "حجز معاينة أولية"
+    },
+    {
+      title: "📐 تقييم العقارات",
+      description: "نقوم بتقييم العقار حسب الموقع، المساحة، حالة البناء، التشطيبات، والخدمات المحيطة لتحديد السعر المناسب للبيع أو الشراء.",
+      type: "تقييم سعري عقاري",
+      time: "من 24 إلى 48 ساعة",
+      price: "حسب حجم العقار وموقعه",
+      location: "جميع المناطق المتاحة",
+      client: "البائعون، المشترون، والمستثمرون",
+      contact: "طلب تقييم من خلال الموقع"
+    },
+    {
+      title: "📋 إدارة الأملاك",
+      description: "نتابع العقارات نيابة عن المالك، مثل متابعة المستأجرين، جمع الإيجارات، تنظيم الصيانة، وتجهيز تقارير دورية عن العقار.",
+      type: "إدارة عقارات وأملاك",
+      time: "خدمة شهرية أو سنوية",
+      price: "اشتراك حسب عدد العقارات",
+      location: "حسب موقع العقارات",
+      client: "الملاك والمستثمرون وأصحاب العقارات المتعددة",
+      contact: "تواصل مع المدير"
+    },
+    {
+      title: "📑 استشارات عقارية",
+      description: "نقدم استشارات قبل البيع أو الشراء أو الاستثمار، مع توضيح الخيارات المناسبة والمخاطر والأسعار المتوقعة.",
+      type: "استشارة عقارية",
+      time: "30 إلى 60 دقيقة",
+      price: "استشارة أولية مجانية",
+      location: "داخل المكتب أو أونلاين",
+      client: "أي شخص يرغب باتخاذ قرار عقاري صحيح",
+      contact: "احجز استشارة الآن"
+    }
+  ];
+
+  function showServiceDetails(index) {
+    const service = services[index];
+    currentServiceName = service.title;
+
+    document.getElementById("serviceTitle").textContent = service.title;
+    document.getElementById("serviceDescription").textContent = service.description;
+    document.getElementById("serviceType").textContent = service.type;
+    document.getElementById("serviceTime").textContent = service.time;
+    document.getElementById("servicePrice").textContent = service.price;
+    document.getElementById("serviceLocation").textContent = service.location;
+    document.getElementById("serviceClient").textContent = service.client;
+    document.getElementById("serviceContact").textContent = service.contact;
+
+    document.getElementById("serviceDetailsPage").style.display = "block";
+    document.getElementById("serviceDetailsPage").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function backToServices() {
+    document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+  }
+
+
+  const properties = [
+    {
+      title: "فيلا عصرية",
+      image: "ava2.jpeg",
+      price: "$320,000",
+      area: "350 متر مربع",
+      rooms: "5 غرف نوم",
+      baths: "4 حمامات",
+      location: "رام الله - حي راقٍ وهادئ",
+      type: "فيلا مستقلة",
+      status: "جاهزة للسكن",
+      features: "حديقة خاصة، موقف سيارات، مطبخ واسع، إطلالة جميلة",
+      description: "فيلا عصرية بتصميم راقٍ ومساحة واسعة، مناسبة للعائلات الباحثة عن الراحة والخصوصية في موقع هادئ وقريب من الخدمات."
+    },
+    {
+      title: "شقة فاخرة",
+      image: "ava4.jpeg",
+      price: "$145,000",
+      area: "160 متر مربع",
+      rooms: "3 غرف نوم",
+      baths: "2 حمام",
+      location: "نابلس - منطقة حيوية",
+      type: "شقة سكنية",
+      status: "جاهزة للبيع",
+      features: "مصعد، بلكونة، تشطيبات حديثة، قريبة من الأسواق",
+      description: "شقة فاخرة مناسبة للسكن أو الاستثمار، تتميز بموقع حيوي وتشطيبات عالية الجودة ومساحة عملية تناسب العائلات الصغيرة."
+    },
+    {
+      title: "منزل عائلي",
+      image: "ava7.jpeg",
+      price: "$210,000",
+      area: "240 متر مربع",
+      rooms: "4 غرف نوم",
+      baths: "3 حمامات",
+      location: "الخليل - منطقة سكنية هادئة",
+      type: "منزل مستقل",
+      status: "متاح فورًا",
+      features: "غرفة معيشة واسعة، مطبخ عائلي، ساحة خارجية، موقف خاص",
+      description: "منزل عائلي مريح بتصميم عملي ومساحة مناسبة للعائلة، يقع في منطقة هادئة ويوفر خصوصية وراحة للسكن اليومي."
+    },
+    {
+      title: "فيلا فاخرة",
+      image: "ava3.jpeg",
+      price: "$450,000",
+      area: "500 متر مربع",
+      rooms: "6 غرف نوم",
+      baths: "5 حمامات",
+      location: "أريحا - منطقة راقية",
+      type: "فيلا فاخرة",
+      status: "جديدة",
+      features: "حديقة كبيرة، مسبح، جلسات خارجية، تشطيب فاخر",
+      description: "فيلا فاخرة بتصميم حديث ومساحات واسعة، مناسبة لمن يبحث عن مستوى عالٍ من الراحة والفخامة مع مرافق خارجية مميزة."
+    },
+    {
+      title: "شقة مفروشة",
+      image: "ava6.jpeg",
+      price: "$175,000",
+      area: "180 متر مربع",
+      rooms: "3 غرف نوم",
+      baths: "2 حمام",
+      location: "بيت لحم - قرب الخدمات",
+      type: "شقة مفروشة",
+      status: "مفروشة بالكامل",
+      features: "أثاث فاخر، أجهزة كهربائية، تكييف، موقف سيارات",
+      description: "شقة مفروشة بالكامل بأثاث أنيق وتشطيبات عالية الجودة، جاهزة للسكن مباشرة ومناسبة للعائلات أو الاستثمار."
+    },
+    {
+      title: "مجمع سكني حديث",
+      image: "ava5.jpeg",
+      price: "$280,000",
+      area: "300 متر مربع",
+      rooms: "4 غرف نوم",
+      baths: "3 حمامات",
+      location: "طولكرم - مجمع سكني متكامل",
+      type: "وحدة داخل مجمع",
+      status: "قيد التسليم",
+      features: "أمن وحراسة، مواقف سيارات، مساحات خضراء، خدمات مشتركة",
+      description: "وحدة سكنية داخل مجمع حديث يوفر بيئة راقية وآمنة، مناسبة للعائلات التي تبحث عن خدمات متكاملة وموقع منظم."
+    }
+  ];
+
+  function showDetails(index) {
+    const property = properties[index];
+    currentPropertyName = property.title;
+
+    document.getElementById("detailImage").src = property.image;
+    document.getElementById("detailTitle").textContent = property.title;
+    document.getElementById("detailDescription").textContent = property.description;
+    document.getElementById("detailPrice").textContent = property.price;
+    document.getElementById("detailArea").textContent = property.area;
+    document.getElementById("detailRooms").textContent = property.rooms;
+    document.getElementById("detailBaths").textContent = property.baths;
+    document.getElementById("detailLocation").textContent = property.location;
+    document.getElementById("detailType").textContent = property.type;
+    document.getElementById("detailStatus").textContent = property.status;
+    document.getElementById("detailFeatures").textContent = property.features;
+
+    document.getElementById("detailsPage").style.display = "block";
+    document.getElementById("detailsPage").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function backToProperties() {
+    document.getElementById("properties").scrollIntoView({ behavior: "smooth" });
+  }
+
+
+  function openChatForService() {
+    const chatBox = document.getElementById("chatBox");
+    const input = document.getElementById("chatInput");
+    const staffSelect = document.getElementById("staffSelect");
+
+    chatBox.style.display = "block";
+    staffSelect.value = "خدمة العملاء";
+    input.value = "مرحبًا، أريد الاستفسار عن خدمة: " + currentServiceName;
+    input.focus();
+  }
+
+  function openChatForProperty() {
+    const chatBox = document.getElementById("chatBox");
+    const input = document.getElementById("chatInput");
+    const staffSelect = document.getElementById("staffSelect");
+
+    chatBox.style.display = "block";
+    staffSelect.value = "موظف المبيعات";
+    input.value = "مرحبًا، أريد الاستفسار عن عقار: " + currentPropertyName;
+    input.focus();
+  }
+
+
+
+  function toggleMenu() {
+    const navMenu = document.getElementById("navMenu");
+    navMenu.classList.toggle("active");
+  }
+
+  function toggleChat() {
+    const chatBox = document.getElementById("chatBox");
+
+    if (chatBox.style.display === "block") {
+      chatBox.style.display = "none";
+    } else {
+      chatBox.style.display = "block";
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const messages = document.getElementById("chatMessages");
+    const staff = document.getElementById("staffSelect").value;
+
+    if (input.value.trim() === "") {
+      return;
+    }
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user-message";
+    userMessage.textContent = input.value;
+    messages.appendChild(userMessage);
+
+    const userText = input.value;
+    input.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(() => {
+      const staffMessage = document.createElement("div");
+      staffMessage.className = "message staff-message";
+      staffMessage.textContent = staff + ": شكرًا لتواصلك معنا، وصلت رسالتك وسنساعدك بأقرب وقت بخصوص: " + userText;
+      messages.appendChild(staffMessage);
+      messages.scrollTop = messages.scrollHeight;
+    }, 700);
+  }
+
+  function enterSend(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  }
+</script>
+
+</body>
+</html>
